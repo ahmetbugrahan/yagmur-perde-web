@@ -5,6 +5,7 @@ import { ArrowLeft, ArrowRight, Expand, MapPin, X } from "lucide-react";
 import Image from "next/image";
 import { useEffect, useMemo, useRef, useState } from "react";
 
+import { assetPath } from "@/lib/asset-path";
 import type { GalleryFilter } from "@/src/data/content-types";
 import type { GalleryProject } from "@/src/data/gallery";
 
@@ -127,7 +128,7 @@ export function ProjectGallery({ projects, filters }: ProjectGalleryProps) {
               >
                 <span className={`relative block overflow-hidden rounded-[1.5rem] bg-wine-soft ${index % 3 === 0 ? "aspect-[4/5]" : "aspect-[5/4]"}`}>
                   <Image
-                    src={project.image}
+                    src={assetPath(project.image)}
                     alt={project.imageAlt}
                     fill
                     sizes="(max-width: 639px) 100vw, (max-width: 1023px) 50vw, 33vw"
@@ -176,7 +177,7 @@ export function ProjectGallery({ projects, filters }: ProjectGalleryProps) {
             >
               <div className="relative min-h-0 flex-1 bg-ink">
                 <Image
-                  src={selectedProject.image}
+                  src={assetPath(selectedProject.image)}
                   alt={selectedProject.imageAlt}
                   fill
                   sizes="(max-width: 767px) 100vw, 90vw"

@@ -2,6 +2,7 @@ import { MessageCircle } from "lucide-react";
 import Image from "next/image";
 
 import { Reveal } from "@/components/motion/reveal";
+import { assetPath } from "@/lib/asset-path";
 import { whatsappUrl } from "@/lib/whatsapp";
 import type { ProductCategory } from "@/src/data/products";
 
@@ -25,7 +26,7 @@ export function ProductCategories({ products }: ProductCategoriesProps) {
           <article className="group flex h-full min-h-[31rem] flex-col overflow-hidden rounded-[1.75rem] border border-line bg-surface">
             <div className="relative min-h-[20rem] flex-1 overflow-hidden">
               <Image
-                src={product.image}
+                src={assetPath(product.image)}
                 alt={product.imageAlt}
                 fill
                 sizes="(max-width: 767px) 100vw, (max-width: 1199px) 50vw, 40vw"

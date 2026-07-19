@@ -8,6 +8,9 @@ const nextConfig: NextConfig = {
   // GitHub Pages projects are served below /<repository-name>.
   // Cloudflare Pages and local development continue to use the site root.
   basePath: isGitHubPages ? `/${repositoryName}` : "",
+  env: {
+    NEXT_PUBLIC_ASSET_PREFIX: isGitHubPages ? `/${repositoryName}` : "",
+  },
   images: {
     unoptimized: true,
   },

@@ -4,6 +4,8 @@ import { motion, useMotionValue, useReducedMotion, useSpring } from "motion/reac
 import Image from "next/image";
 import type { PointerEvent } from "react";
 
+import { assetPath } from "@/lib/asset-path";
+
 export function HeroParallax() {
   const reduceMotion = useReducedMotion();
   const x = useMotionValue(0);
@@ -27,7 +29,7 @@ export function HeroParallax() {
     <div className="absolute inset-0 overflow-hidden" onPointerMove={handlePointerMove} onPointerLeave={resetPosition}>
       <motion.div className="absolute -inset-5" style={reduceMotion ? undefined : { x: smoothX, y: smoothY }}>
         <Image
-          src="/images/generated/temsil-salon-perde.png"
+          src={assetPath("/images/generated/temsil-salon-perde.png")}
           alt="Krem tül ve bordo fon perdelerle dekore edilmiş modern salon"
           fill
           priority
